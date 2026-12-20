@@ -2019,6 +2019,18 @@ export default function MissionDetails() {
                 </button>
               )}
 
+              {mission.status === "assigned" && (
+                <button
+                  type="button"
+                  onClick={handleDecline}
+                  disabled={saving}
+                  className="w-full bg-white text-red-600 border-2 border-red-200 py-4.5 rounded-2xl font-black text-[13px] uppercase tracking-[0.2em] active:bg-red-50 disabled:opacity-50 transition-all flex items-center justify-center gap-3"
+                >
+                  <XCircleIcon />
+                  Refuser la Course
+                </button>
+              )}
+
               {/* Missions classiques uniquement : pour les navettes, l'enlèvement se confirme directement sur la carte du point ci-dessus */}
               {(!isNavette && !(Array.isArray(mission.stops) && mission.stops.length > 0)) && mission.status !== "assigned" && ((pickupStages.includes(mission.status) && mission.status !== "in_progress") || mission.status === "confirmee" || mission.status === "en_attente") && (
                 <button
